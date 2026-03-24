@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIBRATION UNDERGROUND | Radio Rap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rajdhani:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #ff0055;
+            --secondary: #00f2ff;
+            --bg-dark: #0a0a0b;
+            --card-bg: #161618;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #eee;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-graffiti {
+            font-family: 'Permanent Marker', cursive;
+        }
+
+        /* Effet de grain de vieux vinyle/film */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+        }
+
+        .glass-player {
+            background: rgba(22, 22, 24, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 2px solid var(--primary);
+        }
+
+        /* Visualiseur de spectre animé */
+        .bar {
+            width: 4px;
+            height: 10px;
+            background: var(--primary);
+            margin: 0 1px;
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+
+        @keyframes dance {
+            0%, 100% { height: 5px; }
+            50% { height: 25px; }
+        }
+
+        .playing .bar {
+            animation: dance 0.6s infinite alternate;
+        }
+
+        .playing .bar:nth-child(2) { animation-delay: 0.1s; }
+        .playing .bar:nth-child(3) { animation-delay: 0.3s; }
+        .playing .bar:nth-child(4) { animation-delay: 0.2s; }
+        .playing .bar:nth-child(5) { animation-delay: 0.4s; }
+
+        .track-item {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .track-item:hover, .track-item.active {
+            background: rgba(255, 0, 85, 0.1);
+            border-left-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0b; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <div class="overlay"></div>
+
+    <!-- Header -->
+    <header class="p-6 flex justify-between items-center border-b border-gray-800 relative z-10">
+        <h1 class="text-3xl md:text-4xl font-graffiti text-white neon-text">VIBRATION <span class="text-cyan-400">UG</span></h1>
+        <div class="hidden md:flex gap-6 text-lg font-semibold">
+            <a href="#" class="hover:text-pink-500">DIRECT</a>
+            <a href="#" class="hover:text-pink-500">PODCASTS</a>
+            <a href="#" class="hover:text-pink-500">BOUTIQUE</a>
+        </div>
+        <button class="bg-pink-600 hover:bg-pink-700 px-5 py-2 rounded-full font-bold text-sm tracking-widest transition">
+            LOGIN
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8 relative z-10">
+        
+        <!-- Left Column: Current Show -->
+        <div class="lg:col-span-2">
+            <div class="relative group rounded-2xl overflow-hidden shadow-2xl mb-6">
+                <img src="https://images.unsplash.com/photo-1493225255756-d9584f8606e9?auto=format&fit=crop&w=1200&q=80" alt="Studio" class="w-full h-80 object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-6 left-6">
+                    <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded mb-2 inline-block animate-pulse">EN DIRECT</span>
+                    <h2 class="text-4xl font-bold mb-1">Session Freestyle : Zone Nord</h2>
+                    <p class="text-gray-300">Animé par DJ Shadow & Guests</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-zinc-900 p-6 rounded-xl border border-zinc-800">
+                    <h3 class="text-cyan-400 font-bold mb-4 uppercase tracking-tighter">Prochainement</h3>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="text-2xl font-bold text-gray-500">20:00</div>
+                        <div>
+                            <p class="font-bold">Histoire du Boom Bap</p>
+                            <p class="text-sm text-gray-400">Documentaire audio</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-zinc-900 p-6 rounded-xl border border-zinc-800">
+                    <h3 class="text-pink-500 font-bold mb-4 uppercase tracking-tighter">Dédicaces</h3>
+                    <div class="flex flex-col gap-2">
+                        <p class="text-sm italic text-gray-400">"Force à toute la team de l'ombre, on lâche rien !" - S.K</p>
+                        <button class="text-xs text-cyan-400 hover:underline text-left">Envoyer un message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Playlist -->
+        <div class="bg-zinc-900 rounded-2xl p-6 border border-zinc-800 flex flex-col h-[500px] lg:h-auto">
+            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <i class="fas fa-list-ul text-pink-500"></i> PLAYLIST DU MOMENT
+            </h3>
+            <div id="playlist" class="flex-grow overflow-y-auto pr-2 space-y-2">
+                <!-- Les morceaux seront injectés ici via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Player -->
+    <footer class="glass-player sticky bottom-0 w-full p-4 z-50">
+        <div class="container mx-auto flex flex-col md:flex-row items-center gap-4">
+            
+            <!-- Track Info -->
+            <div class="flex items-center gap-4 w-full md:w-1/4">
+                <div class="w-14 h-14 bg-zinc-800 rounded-lg overflow-hidden flex-shrink-0 shadow-lg border border-zinc-700">
+                    <img id="player-img" src="" alt="Cover" class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden">
+                    <h4 id="player-title" class="font-bold truncate text-white">Sélectionnez un titre</h4>
+                    <p id="player-artist" class="text-sm text-gray-400 truncate">Vibration Underground</p>
+                </div>
+            </div>
+
+            <!-- Player Controls -->
+            <div class="flex flex-col items-center gap-2 w-full md:w-2/4">
+                <div class="flex items-center gap-6">
+                    <button class="text-gray-400 hover:text-white transition"><i class="fas fa-random"></i></button>
+                    <button id="prev-btn" class="text-2xl text-gray-300 hover:text-white transition"><i class="fas fa-step-backward"></i></button>
+                    <button id="play-btn" class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center hover:scale-110 transition shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                        <i id="play-icon" class="fas fa-play ml-1"></i>
+                    </button>
+                    <button id="next-btn" class="text-2xl text-gray-300 hover:text-white transition"><i class="fas fa-step-forward"></i></button>
+                    <button class="text-gray-400 hover:text-white transition"><i class="fas fa-redo"></i></button>
+                </div>
+                
+                <div class="w-full flex items-center gap-3">
+                    <span id="current-time" class="text-xs text-gray-500 w-10 text-right">0:00</span>
+                    <div id="progress-container" class="flex-grow h-1.5 bg-zinc-800 rounded-full cursor-pointer relative group">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-pink-500 to-cyan-400 rounded-full w-0 relative">
+                            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full scale-0 group-hover:scale-100 transition shadow-lg"></div>
+                        </div>
+                    </div>
+                    <span id="duration" class="text-xs text-gray-500 w-10">0:00</span>
+                </div>
+            </div>
+
+            <!-- Volume & Visualizer -->
+            <div class="hidden md:flex items-center justify-end gap-6 w-1/4">
+                <div id="visualizer" class="flex items-end h-8">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-volume-up text-gray-400"></i>
+                    <input type="range" class="w-24 accent-pink-500" min="0" max="1" step="0.1" value="0.8">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="audio-player"></audio>
+
+    <script>
+        // Liste de morceaux mockés (remplacer par vos fichiers réels)
+        const tracks = [
+            {
+                title: "Shadow Realm",
+                artist: "Lost Soul",
+                cover: "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=200&h=200&fit=crop",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+            },
+            {
+                title: "Béton Armé",
+                artist: "L'Ancien",
+                cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=200&h=200&fit=crop",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+            },
+            {
+                title: "Nuit Blanche",
+                artist: "Midnight Poet",
+                cover: "https://images.unsplash.com/photo-1514525253361-bee8718a340b?w=200&h=200&fit=crop",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+            },
+            {
+                title: "Underground King",
+                artist: "Ghost Writer",
+                cover: "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=200&h=200&fit=crop",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+            }
+        ];
+
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+
+        const audio = document.getElementById('audio-player');
+        const playBtn = document.getElementById('play-btn');
+        const playIcon = document.getElementById('play-icon');
+        const playlistEl = document.getElementById('playlist');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const playerTitle = document.getElementById('player-title');
+        const playerArtist = document.getElementById('player-artist');
+        const playerImg = document.getElementById('player-img');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+        const visualizer = document.getElementById('visualizer');
+
+        // Initialiser la playlist
+        function initPlaylist() {
+            playlistEl.innerHTML = '';
+            tracks.forEach((track, index) => {
+                const div = document.createElement('div');
+                div.className = `track-item p-3 rounded-lg flex items-center gap-4 cursor-pointer ${index === currentTrackIndex ? 'active' : ''}`;
+                div.innerHTML = `
+                    <div class="w-10 h-10 bg-zinc-800 rounded overflow-hidden">
+                        <img src="${track.cover}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow">
+                        <p class="font-bold text-sm text-white">${track.title}</p>
+                        <p class="text-xs text-gray-500">${track.artist}</p>
+                    </div>
+                    <span class="text-xs text-gray-600">3:45</span>
+                `;
+                div.onclick = () => loadTrack(index, true);
+                playlistEl.appendChild(div);
+            });
+        }
+
+        function loadTrack(index, shouldPlay = false) {
+            currentTrackIndex = index;
+            const track = tracks[index];
+            
+            audio.src = track.url;
+            playerTitle.innerText = track.title;
+            playerArtist.innerText = track.artist;
+            playerImg.src = track.cover;
+
+            // Mise à jour visuelle playlist
+            document.querySelectorAll('.track-item').forEach((el, i) => {
+                el.classList.toggle('active', i === index);
+            });
+
+            if (shouldPlay) playTrack();
+        }
+
+        function playTrack() {
+            isPlaying = true;
+            audio.play();
+            playIcon.classList.replace('fa-play', 'fa-pause');
+            visualizer.classList.add('playing');
+        }
+
+        function pauseTrack() {
+            isPlaying = false;
+            audio.pause();
+            playIcon.classList.replace('fa-pause', 'fa-play');
+            visualizer.classList.remove('playing');
+        }
+
+        playBtn.onclick = () => isPlaying ? pauseTrack() : playTrack();
+
+        document.getElementById('next-btn').onclick = () => {
+            currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+            loadTrack(currentTrackIndex, true);
+        };
+
+        document.getElementById('prev-btn').onclick = () => {
+            currentTrackIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            loadTrack(currentTrackIndex, true);
+        };
+
+        // Progress Bar
+        audio.ontimeupdate = () => {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = `${percent}%`;
+            
+            // Temps
+            currentTimeEl.innerText = formatTime(audio.currentTime);
+            if (!isNaN(audio.duration)) {
+                durationEl.innerText = formatTime(audio.duration);
+            }
+        };
+
+        progressContainer.onclick = (e) => {
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            audio.currentTime = (clickX / width) * duration;
+        };
+
+        function formatTime(seconds) {
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        // Lancement initial
+        window.onload = () => {
+            initPlaylist();
+            loadTrack(0);
+        };
+    </script>
+</body>
+</html>
